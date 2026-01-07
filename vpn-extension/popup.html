@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 0 0 20px 0;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .status {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 10px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .status-dot.active {
+      background: #4ade80;
+    }
+
+    .status-dot.inactive {
+      background: #ef4444;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background: #4ade80;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-btn:hover {
+      background: #22c55e;
+      transform: scale(1.02);
+    }
+
+    .toggle-btn.off {
+      background: #ef4444;
+    }
+
+    .toggle-btn.off:hover {
+      background: #dc2626;
+    }
+
+    .server-select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-size: 14px;
+    }
+
+    .info {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .ip-display {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: center;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔒 VPN</h1>
+    
+    <div class="status">
+      <span class="status-dot inactive" id="statusDot"></span>
+      <span id="statusText">Đã tắt</span>
+    </div>
+
+    <label>Chọn Server:</label>
+    <select id="serverSelect">
+      <option value="off">Tắt VPN</option>
+      <option value="us">🇺🇸 Hoa Kỳ (New York)</option>
+      <option value="uk">🇬🇧 Anh (London)</option>
+      <option value="jp">🇯🇵 Nhật Bản (Tokyo)</option>
+      <option value="de">🇩🇪 Đức (Berlin)</option>
+      <option value="sg">🇸🇬 Singapore</option>
+    </select>
+
+    <button class="toggle-btn off" id="toggleBtn">Bật VPN</button>
+
+    <div class="ip-display">
+      <strong>IP của bạn:</strong><br>
+      <span id="ipAddress">Đang kiểm tra...</span>
+    </div>
+
+    <div class="info">
+      <strong>ℹ️ Đây là demo giáo dục</strong><br>
+      Extension này chỉ để học cách hoạt động, không phải VPN thực tế.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

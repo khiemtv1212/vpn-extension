@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "VPN Extension Demo",
+  "version": "1.0",
+  "description": "Một extension VPN đơn giản để học tập",
+  
+  "permissions": [
+    "webRequest",
+    "proxy",
+    "tabs",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VPN Extension",
+    "default_icons": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
